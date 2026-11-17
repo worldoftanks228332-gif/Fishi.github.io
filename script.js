@@ -1,39 +1,23 @@
-/* =========================================================
-   ОСНОВНОЙ СКРИПТ ПОРТФОЛИО FISHI
-   1. Переключение тёмной / светлой темы с сохранением выбора
-   2. Мобильное бургер-меню
-   3. Плавное появление элементов при прокрутке (IntersectionObserver)
-   4. Подсветка активного пункта меню при скролле
-   5. Копирование никнейма Discord в буфер обмена
-   ========================================================= */
-
 document.addEventListener('DOMContentLoaded', () => {
-  const htmlEl = document.documentElement;
+  const root = document.documentElement;
   const themeToggle = document.getElementById('themeToggle');
   const burgerBtn = document.getElementById('burgerBtn');
   const nav = document.getElementById('nav');
   const navLinks = document.querySelectorAll('.nav-link');
 
-  /* ---------------------------------------------------------
-     1. ПЕРЕКЛЮЧЕНИЕ ТЕМЫ (DARK / LIGHT)
-     --------------------------------------------------------- */
-  const savedTheme = localStorage.getItem('fishi-theme');
-  if (savedTheme === 'light' || savedTheme === 'dark') {
-    htmlEl.setAttribute('data-theme', savedTheme);
+  const storedTheme = localStorage.getItem('fishi-theme');
+  if (storedTheme === 'light' || storedTheme === 'dark') {
+    root.setAttribute('data-theme', storedTheme);
   }
 
   if (themeToggle) {
     themeToggle.addEventListener('click', () => {
-      const currentTheme = htmlEl.getAttribute('data-theme');
-      const nextTheme = currentTheme === 'dark' ? 'light' : 'dark';
-      htmlEl.setAttribute('data-theme', nextTheme);
-      localStorage.setItem('fishi-theme', nextTheme);
+      const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      localStorage.setItem('fishi-theme', next);
     });
   }
 
-  /* ---------------------------------------------------------
-     2. МОБИЛЬНОЕ МЕНЮ (БУРГЕР)
-     --------------------------------------------------------- */
   if (burgerBtn && nav) {
     burgerBtn.addEventListener('click', () => {
       const isOpen = nav.classList.toggle('open');
@@ -41,7 +25,6 @@ document.addEventListener('DOMContentLoaded', () => {
       burgerBtn.setAttribute('aria-expanded', String(isOpen));
     });
 
-    // Закрываем меню при клике на любую ссылку
     navLinks.forEach((link) => {
       link.addEventListener('click', () => {
         nav.classList.remove('open');
@@ -51,94 +34,69 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  /* ---------------------------------------------------------
-     3. АНИМАЦИЯ ПОЯВЛЕНИЯ БЛОКОВ ПРИ ПРОКРУТКЕ
-     --------------------------------------------------------- */
-  const revealElements = document.querySelectorAll('.reveal');
-
+  const revealItems = document.querySelectorAll('.reveal');
   if ('IntersectionObserver' in window) {
-    const revealObserver = new IntersectionObserver(
-      (entries, observer) => {
+    const observer = new IntersectionObserver(
+      (entries, obs) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
             entry.target.classList.add('visible');
-            observer.unobserve(entry.target);
+            obs.unobserve(entry.target);
           }
         });
       },
-      {
-        threshold: 0.12,
-        rootMargin: '0px 0px -30px 0px',
-      }
+      { threshold: 0.1, rootMargin: '0px 0px -24px 0px' }
     );
-
-    revealElements.forEach((el) => revealObserver.observe(el));
+    revealItems.forEach((el) => observer.observe(el));
   } else {
-    // Запасной вариант для старых браузеров
-    revealElements.forEach((el) => el.classList.add('visible'));
+    revealItems.forEach((el) => el.classList.add('visible'));
   }
 
-  /* ---------------------------------------------------------
-     4. ПОДСВЕТКА АКТИВНОГО РАЗДЕЛА В ШАПКЕ
-     --------------------------------------------------------- */
   const sections = document.querySelectorAll('section[id]');
-
-  const updateActiveNav = () => {
-    const scrollY = window.scrollY + 140;
-
-    sections.forEach((section) => {
-      const top = section.offsetTop;
-      const height = section.offsetHeight;
-      const id = section.getAttribute('id');
-
-      if (scrollY >= top && scrollY < top + height) {
+  const syncNav = () => {
+    const pos = window.scrollY + 130;
+    sections.forEach((sec) => {
+      const id = sec.getAttribute('id');
+      if (pos >= sec.offsetTop && pos < sec.offsetTop + sec.offsetHeight) {
         navLinks.forEach((link) => {
           link.classList.toggle('active', link.getAttribute('href') === `#${id}`);
         });
       }
     });
   };
+  window.addEventListener('scroll', syncNav, { passive: true });
+  syncNav();
 
-  window.addEventListener('scroll', updateActiveNav, { passive: true });
-  updateActiveNav();
-
-  /* ---------------------------------------------------------
-     5. КОПИРОВАНИЕ НИКНЕЙМА DISCORD ПО КЛИКУ
-     --------------------------------------------------------- */
-  const copyDiscordBtn = document.getElementById('copyDiscordBtn');
-  const discordActionText = document.getElementById('discordActionText');
+  const copyBtn = document.getElementById('copyDiscordBtn');
+  const copyLabel = document.getElementById('discordCopyLabel');
   const toast = document.getElementById('toast');
-  let toastTimeout;
+  let timer;
 
-  if (copyDiscordBtn) {
-    copyDiscordBtn.addEventListener('click', async () => {
-      const username = copyDiscordBtn.getAttribute('data-discord') || 'iopossa';
-
+  if (copyBtn) {
+    copyBtn.addEventListener('click', async () => {
+      const tag = copyBtn.getAttribute('data-discord') || 'iopossa';
       try {
-        await navigator.clipboard.writeText(username);
-      } catch (err) {
-        // Резервный способ копирования
-        const tempInput = document.createElement('input');
-        tempInput.value = username;
-        document.body.appendChild(tempInput);
-        tempInput.select();
+        await navigator.clipboard.writeText(tag);
+      } catch {
+        const input = document.createElement('input');
+        input.value = tag;
+        document.body.appendChild(input);
+        input.select();
         document.execCommand('copy');
-        document.body.removeChild(tempInput);
+        document.body.removeChild(input);
       }
 
-      if (discordActionText) {
-        discordActionText.textContent = 'Скопировано!';
+      if (copyLabel) {
+        copyLabel.textContent = 'Скопировано';
         setTimeout(() => {
-          discordActionText.textContent = 'Скопировать';
-        }, 2200);
+          copyLabel.textContent = 'Копировать';
+        }, 2000);
       }
 
       if (toast) {
         toast.classList.add('show');
-        clearTimeout(toastTimeout);
-        toastTimeout = setTimeout(() => {
-          toast.classList.remove('show');
-        }, 2800);
+        clearTimeout(timer);
+        timer = setTimeout(() => toast.classList.remove('show'), 2500);
       }
     });
   }
