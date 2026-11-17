@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Fishi — разработчик сайтов, Telegram-ботов, Telegram Mini Apps и Discord-ботов. Python, C++, C#, Rust, Lua." />
+  <title>Fishi — Разработчик сайтов, ботов и Telegram-приложений</title>
+
+  <!-- Подключение шрифтов Google Fonts (Inter и JetBrains Mono) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Подключение файла стилей -->
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Декоративное фоновое свечение -->
+  <div class="bg-glow bg-glow-1" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow-2" aria-hidden="true"></div>
+
+  <!-- =========================================================
+       ШАПКА САЙТА (НАВИГАЦИЯ)
+       ========================================================= -->
+  <header class="header" id="header">
+    <div class="container header-inner">
+      <!-- Логотип / Имя разработчика -->
+      <a href="#hero" class="logo" aria-label="На главную">
+        <span class="logo-bracket">&lt;</span>Fishi<span class="logo-accent">/&gt;</span>
+      </a>
+
+      <!-- Навигационное меню -->
+      <nav class="nav" id="nav" aria-label="Основная навигация">
+        <ul class="nav-list">
+          <li><a href="#about" class="nav-link">О себе</a></li>
+          <li><a href="#skills" class="nav-link">Навыки</a></li>
+          <li><a href="#services" class="nav-link">Услуги</a></li>
+          <li><a href="#portfolio" class="nav-link">Портфолио</a></li>
+          <li><a href="#contacts" class="nav-link">Контакты</a></li>
+        </ul>
+      </nav>
+
+      <!-- Кнопки управления: смена темы и мобильное меню -->
+      <div class="header-actions">
+        <button
+          type="button"
+          class="theme-toggle"
+          id="themeToggle"
+          aria-label="Переключить цветовую тему"
+          title="Сменить тему (Тёмная / Светлая)"
+        >
+          <!-- Иконка солнца (показывается в тёмной теме) -->
+          <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <!-- Иконка луны (показывается в светлой теме) -->
+          <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <button
+          type="button"
+          class="burger"
+          id="burgerBtn"
+          aria-label="Открыть меню"
+          aria-expanded="false"
+          aria-controls="nav"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- =========================================================
+         1. HERO-СЕКЦИЯ (ГЛАВНЫЙ ЭКРАН)
+         ========================================================= -->
+    <section class="hero section" id="hero">
+      <div class="container hero-grid">
+        <div class="hero-content reveal">
+          <!-- Статус доступности -->
+          <div class="status-badge">
+            <span class="status-dot"></span>
+            <span>Открыт к новым заказам</span>
+          </div>
+
+          <!-- Главный заголовок с именем -->
+          <h1 class="hero-title">
+            Привет, я <span class="gradient-text">Fishi</span>
+          </h1>
+
+          <!-- Подзаголовок / специализация -->
+          <p class="hero-subtitle">
+            Разработчик сайтов, ботов и Telegram-приложений
+          </p>
+
+          <!-- Краткое описание -->
+          <p class="hero-description">
+            Создаю современные веб-сайты, продуманных Telegram и Discord ботов,
+            интерактивные Telegram Mini Apps и программные решения под ваши задачи.
+          </p>
+
+          <!-- Кнопки действий -->
+          <div class="hero-buttons">
+            <a href="#contacts" class="btn btn-primary">
+              <span>Связаться</span>
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </a>
+            <a href="#portfolio" class="btn btn-secondary">
+              Смотреть работы
+            </a>
+          </div>
+
+          <!-- Быстрый список технологий -->
+          <div class="hero-stack">
+            <span class="stack-label">Стек:</span>
+            <div class="stack-pills">
+              <span class="pill">Python</span>
+              <span class="pill">C++</span>
+              <span class="pill">C#</span>
+              <span class="pill">Rust</span>
+              <span class="pill">Lua</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Декоративная карточка кода (справа на десктопе) -->
+        <div class="hero-visual reveal">
+          <div class="code-card">
+            <div class="code-card-header">
+              <div class="window-dots">
+                <span class="dot dot-red"></span>
+                <span class="dot dot-yellow"></span>
+                <span class="dot dot-green"></span>
+              </div>
+              <span class="code-filename">developer.config.json</span>
+            </div>
+            <pre class="code-body"><code><span class="c-brace">{</span>
+  <span class="c-key">"developer"</span>: <span class="c-str">"Fishi"</span>,
+  <span class="c-key">"focus"</span>: [
+    <span class="c-str">"Web &amp; Landing Pages"</span>,
+    <span class="c-str">"Telegram Bots &amp; Mini Apps"</span>,
+    <span class="c-str">"Discord Bots"</span>,
+    <span class="c-str">"Portfolio Websites"</span>
+  ],
+  <span class="c-key">"languages"</span>: [<span class="c-str">"Python"</span>, <span class="c-str">"C++"</span>, <span class="c-str">"C#"</span>, <span class="c-str">"Rust"</span>, <span class="c-str">"Lua"</span>],
+  <span class="c-key">"pricing"</span>: <span class="c-str">"Договорная (зависит от объёма)"</span>,
+  <span class="c-key">"available"</span>: <span class="c-bool">true</span>
+<span class="c-brace">}</span></code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         2. СЕКЦИЯ «О СЕБЕ»
+         ========================================================= -->
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">// 01. О себе</span>
+          <h2 class="section-title">Кто я и чем занимаюсь</h2>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-text card reveal">
+            <p>
+              Я разработчик под ником <strong>Fishi</strong>. Специализируюсь на создании
+              удобных цифровых продуктов: от стильных адаптивных сайтов и портфолио до
+              автоматизированных ботов и полноценных мини-приложений внутри Telegram.
+            </p>
+            <p>
+              В работе использую <strong>Python, C++, C#, Rust и Lua</strong> — это позволяет
+              подбирать оптимальный инструмент под конкретную задачу: будь то быстрый бэкенд,
+              скрипты и игровые модули, или производительный системный сервис.
+            </p>
+            <p>
+              Открыт к новым проектам и сотрудничеству. Помогаю сформулировать техническое
+              решение с нуля и довожу проект до рабочего результата. Стоимость обсуждается
+              индивидуально и зависит от объёма и сложности работы.
+            </p>
+          </div>
+
+          <div class="about-highlights">
+            <div class="highlight-card card reveal">
+              <div class="highlight-icon">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polyline points="16 18 22 12 16 6"></polyline>
+                  <polyline points="8 6 2 12 8 18"></polyline>
+                </svg>
+              </div>
+              <div>
+                <h3>Чистый код</h3>
+                <p>Понятная архитектура, поддержка и лёгкое масштабирование проекта.</p>
+              </div>
+            </div>
+
+            <div class="highlight-card card reveal">
+              <div class="highlight-icon">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+                </svg>
+              </div>
+              <div>
+                <h3>Современный UI/UX</h3>
+                <p>Адаптивный дизайн, который одинаково хорошо выглядит на ПК и смартфонах.</p>
+              </div>
+            </div>
+
+            <div class="highlight-card card reveal">
+              <div class="highlight-icon">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                </svg>
+              </div>
+              <div>
+                <h3>Гибкие условия</h3>
+                <p>Прозрачное обсуждение задач и договорная цена под ваш бюджет.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         3. СЕКЦИЯ «НАВЫКИ»
+         ========================================================= -->
+    <section class="section" id="skills">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">// 02. Навыки</span>
+          <h2 class="section-title">Языки программирования</h2>
+          <p class="section-subtitle">
+            Основные языки и технологии, которые я применяю в разработке
+          </p>
+        </div>
+
+        <div class="skills-grid">
+          <!-- Навык 1: Python -->
+          <article class="skill-card card reveal">
+            <div class="skill-top">
+              <div class="skill-icon skill-python" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M12 2c-3.5 0-5 1.5-5 4v2h5v1H6c-2.2 0-4 1.5-4 4.5S3.8 18 6 18h2v-2.5C8 13.5 9.5 12 11.5 12h4c1.7 0 3-1.3 3-3V6c0-2.5-2-4-6.5-4z"></path>
+                  <path d="M12 22c3.5 0 5-1.5 5-4v-2h-5v-1h6c2.2 0 4-1.5 4-4.5S20.2 6 18 6h-2v2.5c0 2-1.5 3.5-3.5 3.5h-4c-1.7 0-3 1.3-3 3v3c0 2.5 2 4 6.5 4z"></path>
+                </svg>
+              </div>
+              <div class="skill-meta">
+                <h3>Python</h3>
+                <span>Боты, бэкенд, автоматизация</span>
+              </div>
+              <span class="skill-percent">95%</span>
+            </div>
+            <div class="progress-bar" role="progressbar" aria-valuenow="95" aria-valuemin="0" aria-valuemax="100">
+              <div class="progress-fill" style="--progress: 95%;"></div>
+            </div>
+          </article>
+
+          <!-- Навык 2: C++ -->
+          <article class="skill-card card reveal">
+            <div class="skill-top">
+              <div class="skill-icon skill-cpp" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <polygon points="12 2 21 7 21 17 12 22 3 17 3 7 12 2"></polygon>
+                  <path d="M10 15a3 3 0 1 1 0-6"></path>
+                  <line x1="14" y1="12" x2="18" y2="12"></line>
+                  <line x1="16" y1="10" x2="16" y2="14"></line>
+                </svg>
+              </div>
+              <div class="skill-meta">
+                <h3>C++</h3>
+                <span>Алгоритмы, высокая производительность</span>
+              </div>
+              <span class="skill-percent">85%</span>
+            </div>
+            <div class="progress-bar" role="progressbar" aria-valuenow="85" aria-valuemin="0" aria-valuemax="100">
+              <div class="progress-fill" style="--progress: 85%;"></div>
+            </div>
+          </article>
+
+          <!-- Навык 3: C# -->
+          <article class="skill-card card reveal">
+            <div class="skill-top">
+              <div class="skill-icon skill-csharp" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <rect x="3" y="3" width="18" height="18" rx="4"></rect>
+                  <path d="M10 15a3 3 0 1 1 0-6"></path>
+                  <line x1="14" y1="10.5" x2="18" y2="10.5"></line>
+                  <line x1="14" y1="13.5" x2="18" y2="13.5"></line>
+                  <line x1="15" y1="9" x2="15" y2="15"></line>
+                  <line x1="17" y1="9" x2="17" y2="15"></line>
+                </svg>
+              </div>
+              <div class="skill-meta">
+                <h3>C#</h3>
+                <span>Приложения, сервисы, игровая логика</span>
+              </div>
+              <span class="skill-percent">80%</span>
+            </div>
+            <div class="progress-bar" role="progressbar" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100">
+              <div class="progress-fill" style="--progress: 80%;"></div>
+            </div>
+          </article>
+
+          <!-- Навык 4: Rust -->
+          <article class="skill-card card reveal">
+            <div class="skill-top">
+              <div class="skill-icon skill-rust" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <circle cx="12" cy="12" r="7"></circle>
+                  <circle cx="12" cy="12" r="2.5"></circle>
+                  <line x1="12" y1="2" x2="12" y2="5"></line>
+                  <line x1="12" y1="19" x2="12" y2="22"></line>
+                  <line x1="2" y1="12" x2="5" y2="12"></line>
+                  <line x1="19" y1="12" x2="22" y2="12"></line>
+                </svg>
+              </div>
+              <div class="skill-meta">
+                <h3>Rust</h3>
+                <span>Надёжные CLI-утилиты и быстрый бэкенд</span>
+              </div>
+              <span class="skill-percent">78%</span>
+            </div>
+            <div class="progress-bar" role="progressbar" aria-valuenow="78" aria-valuemin="0" aria-valuemax="100">
+              <div class="progress-fill" style="--progress: 78%;"></div>
+            </div>
+          </article>
+
+          <!-- Навык 5: Lua -->
+          <article class="skill-card card reveal">
+            <div class="skill-top">
+              <div class="skill-icon skill-lua" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <circle cx="11" cy="13" r="7"></circle>
+                  <circle cx="18.5" cy="5.5" r="2"></circle>
+                </svg>
+              </div>
+              <div class="skill-meta">
+                <h3>Lua</h3>
+                <span>Скриптинг, игровые моды, расширения</span>
+              </div>
+              <span class="skill-percent">88%</span>
+            </div>
+            <div class="progress-bar" role="progressbar" aria-valuenow="88" aria-valuemin="0" aria-valuemax="100">
+              <div class="progress-fill" style="--progress: 88%;"></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         4. СЕКЦИЯ «УСЛУГИ»
+         ========================================================= -->
+    <section class="section" id="services">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">// 03. Услуги</span>
+          <h2 class="section-title">Что можно заказать</h2>
+          <p class="section-subtitle">
+            Разработка под ключ с учётом ваших требований. Цена договорная и зависит от объёма работы.
+          </p>
+        </div>
+
+        <div class="services-grid">
+          <!-- Услуга 1 -->
+          <article class="service-card card reveal">
+            <div class="service-icon">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+                <line x1="8" y1="21" x2="16" y2="21"></line>
+                <line x1="12" y1="17" x2="12" y2="21"></line>
+              </svg>
+            </div>
+            <h3>Разработка сайтов</h3>
+            <p>
+              Современные лендинги, промо-страницы и веб-сервисы с быстрой загрузкой,
+              чистой вёрсткой и адаптацией под любые экраны.
+            </p>
+            <div class="service-footer">
+              <span class="price-tag">Цена: договорная</span>
+              <a href="#contacts" class="service-link">Заказать →</a>
+            </div>
+          </article>
+
+          <!-- Услуга 2 -->
+          <article class="service-card card reveal">
+            <div class="service-icon">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="22" y1="2" x2="11" y2="13"></line>
+                <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+              </svg>
+            </div>
+            <h3>Telegram-боты</h3>
+            <p>
+              Боты любой сложности: приём заявок, рассылки, интеграция с базами данных
+              и API, админ-панели и автоматизация рутины.
+            </p>
+            <div class="service-footer">
+              <span class="price-tag">Цена: договорная</span>
+              <a href="#contacts" class="service-link">Заказать →</a>
+            </div>
+          </article>
+
+          <!-- Услуга 3 -->
+          <article class="service-card card reveal">
+            <div class="service-icon">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect>
+                <line x1="12" y1="18" x2="12.01" y2="18"></line>
+              </svg>
+            </div>
+            <h3>Telegram Mini Apps</h3>
+            <p>
+              Полноценные веб-приложения внутри Telegram с нативным интерфейсом,
+              авторизацией пользователей и интерактивной логикой.
+            </p>
+            <div class="service-footer">
+              <span class="price-tag">Цена: договорная</span>
+              <a href="#contacts" class="service-link">Заказать →</a>
+            </div>
+          </article>
+
+          <!-- Услуга 4 -->
+          <article class="service-card card reveal">
+            <div class="service-icon">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+              </svg>
+            </div>
+            <h3>Discord-боты</h3>
+            <p>
+              Кастомные боты для серверов и сообществ: модерация, системы уровней и
+              экономики, тикеты, логирование и уникальные механики.
+            </p>
+            <div class="service-footer">
+              <span class="price-tag">Цена: договорная</span>
+              <a href="#contacts" class="service-link">Заказать →</a>
+            </div>
+          </article>
+
+          <!-- Услуга 5 -->
+          <article class="service-card card reveal">
+            <div class="service-icon">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                <circle cx="12" cy="7" r="4"></circle>
+              </svg>
+            </div>
+            <h3>Сайты-портфолио</h3>
+            <p>
+              Стильные персональные сайты-визитки и портфолио (как этот) для
+              разработчиков, дизайнеров и фрилансеров.
+            </p>
+            <div class="service-footer">
+              <span class="price-tag">Цена: договорная</span>
+              <a href="#contacts" class="service-link">Заказать →</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         5. СЕКЦИЯ «ПОРТФОЛИО (ПРИМЕРЫ РАБОТ)»
+         ========================================================= -->
+    <section class="section" id="portfolio">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">// 04. Портфолио</span>
+          <h2 class="section-title">Примеры работ и проекты</h2>
+          <p class="section-subtitle">
+            Реализованные решения и активные проекты в разработке
+          </p>
+        </div>
+
+        <div class="portfolio-grid">
+          <!-- Проект 1: Этот сайт -->
+          <article class="project-card card reveal">
+            <div class="project-preview preview-portfolio">
+              <div class="preview-badge">Текущий проект</div>
+              <span class="preview-title">&lt;Fishi/&gt; Portfolio</span>
+            </div>
+            <div class="project-body">
+              <div class="project-tags">
+                <span>HTML5</span>
+                <span>CSS3</span>
+                <span>JavaScript</span>
+              </div>
+              <h3>Персональный сайт-портфолио</h3>
+              <p>
+                Этот одностраничный сайт с минималистичным дизайном, тёмной и светлой темой,
+                плавной анимацией при прокрутке и полной адаптивностью под мобильные устройства.
+              </p>
+              <div class="project-links">
+                <a href="#hero" class="project-link">
+                  Вы сейчас здесь
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="18 15 12 9 6 15"></polyline>
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Проект 2: Telegram-бот @Buradra_bot -->
+          <article class="project-card card reveal">
+            <div class="project-preview preview-bot">
+              <div class="preview-badge badge-live">Telegram Bot</div>
+              <span class="preview-title">@Buradra_bot</span>
+            </div>
+            <div class="project-body">
+              <div class="project-tags">
+                <span>Python</span>
+                <span>Telegram API</span>
+                <span>Automation</span>
+              </div>
+              <h3>Telegram-бот @Buradra_bot</h3>
+              <p>
+                Рабочий Telegram-бот с продуманной архитектурой, быстрой обработкой команд
+                и удобным взаимодействием для пользователей.
+              </p>
+              <div class="project-links">
+                <a href="https://t.me/Buradra_bot" target="_blank" rel="noopener noreferrer" class="project-link">
+                  Открыть в Telegram
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                    <polyline points="15 3 21 3 21 9"></polyline>
+                    <line x1="10" y1="14" x2="21" y2="3"></line>
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Проект 3: OlumpTMA -->
+          <article class="project-card card reveal">
+            <div class="project-preview preview-tma">
+              <div class="preview-badge badge-dev">В разработке</div>
+              <span class="preview-title">OlumpTMA</span>
+            </div>
+            <div class="project-body">
+              <div class="project-tags">
+                <span>Telegram Mini App</span>
+                <span>Web</span>
+                <span>EdTech</span>
+              </div>
+              <h3>OlumpTMA — подготовка к олимпиадам</h3>
+              <p>
+                Проект для удобной подготовки к олимпиадам в формате Telegram Mini App:
+                структурированные задания, практика и отслеживание прогресса прямо в мессенджере.
+              </p>
+              <div class="project-links">
+                <a href="#contacts" class="project-link">
+                  Узнать подробнее
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                    <polyline points="12 5 19 12 12 19"></polyline>
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         6. СЕКЦИЯ «КОНТАКТЫ»
+         ========================================================= -->
+    <section class="section" id="contacts">
+      <div class="container">
+        <div class="contact-box card reveal">
+          <div class="contact-info">
+            <span class="section-tag">// 05. Контакты</span>
+            <h2 class="section-title">Готовы обсудить ваш проект?</h2>
+            <p class="contact-description">
+              Напишите мне в Telegram или Discord — расскажите о вашей идее или задаче.
+              Мы обсудим детали, сроки реализации и договоримся о стоимости.
+            </p>
+          </div>
+
+          <div class="contact-cards">
+            <!-- Контакт 1: Telegram -->
+            <a
+              href="https://t.me/LokoToco"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="contact-card telegram-card"
+            >
+              <div class="contact-card-icon">
+                <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="22" y1="2" x2="11" y2="13"></line>
+                  <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                </svg>
+              </div>
+              <div class="contact-card-text">
+                <span class="contact-label">Telegram (быстрый ответ)</span>
+                <strong class="contact-value">@LokoToco</strong>
+              </div>
+              <span class="contact-action">Написать →</span>
+            </a>
+
+            <!-- Контакт 2: Discord (копирование никнейма по клику) -->
+            <button
+              type="button"
+              class="contact-card discord-card"
+              id="copyDiscordBtn"
+              data-discord="iopossa"
+              aria-label="Скопировать никнейм Discord iopossa"
+            >
+              <div class="contact-card-icon">
+                <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M9 12h.01M15 12h.01M7.5 4.2c1.4-.5 2.9-.8 4.5-.8s3.1.3 4.5.8c1.8 1.9 2.9 4.4 3 7.3-.2 2.9-1.3 5.4-3.1 7.3-1.4.5-2.9.8-4.4.8s-3-.3-4.4-.8c-1.8-1.9-2.9-4.4-3.1-7.3.1-2.9 1.2-5.4 3-7.3z"></path>
+                </svg>
+              </div>
+              <div class="contact-card-text">
+                <span class="contact-label">Discord (нажмите, чтобы скопировать)</span>
+                <strong class="contact-value">iopossa</strong>
+              </div>
+              <span class="contact-action" id="discordActionText">Скопировать</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       ПОДВАЛ САЙТА (FOOTER)
+       ========================================================= -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p class="footer-copy">© 2026 Fishi. Разработка сайтов, ботов и Telegram-приложений.</p>
+      <a href="#hero" class="back-to-top">Наверх ↑</a>
+    </div>
+  </footer>
+
+  <!-- Всплывающее уведомление (Toast) при копировании Discord -->
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    Никнейм Discord <strong>iopossa</strong> скопирован в буфер обмена!
+  </div>
+
+  <!-- Подключение файла скриптов -->
+  <script src="script.js"></script>
+</body>
+</html>
