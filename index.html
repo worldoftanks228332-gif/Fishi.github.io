@@ -3,33 +3,34 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Fishi — разработка сайтов, Telegram-ботов, Telegram Mini Apps и Discord-ботов. Python, C++, C#, Rust, Lua." />
-  <title>Fishi — Разработка сайтов, ботов и Telegram Mini Apps</title>
+  <meta name="description" content="Fishi. Разработка сайтов, Telegram-ботов, Telegram Mini Apps и Discord-ботов. Python, C++, C#, Rust, Lua." />
+  <title>Fishi | Разработка сайтов, ботов и Telegram Mini Apps</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <div class="grid-bg" aria-hidden="true"></div>
+  <div class="scroll-line" id="scrollLine" aria-hidden="true"></div>
+  <canvas class="field-canvas" id="fieldCanvas" aria-hidden="true"></canvas>
 
   <header class="header">
     <div class="container header-inner">
       <a href="#top" class="brand">
-        <span class="brand-mark"></span>
+        <span class="brand-cube" aria-hidden="true"></span>
         <span>Fishi</span>
       </a>
 
       <nav class="nav" id="nav" aria-label="Навигация">
         <a href="#about" class="nav-link">О себе</a>
-        <a href="#stack" class="nav-link">Стек</a>
+        <a href="#stack" class="nav-link">Навыки</a>
         <a href="#services" class="nav-link">Услуги</a>
-        <a href="#work" class="nav-link">Проекты</a>
+        <a href="#work" class="nav-link">Портфолио</a>
         <a href="#contact" class="nav-link">Контакты</a>
       </nav>
 
       <div class="header-controls">
-        <button type="button" class="icon-btn" id="themeToggle" aria-label="Сменить тему">
+        <button type="button" class="icon-btn" id="themeToggle" aria-label="Переключить тему">
           <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8">
             <circle cx="12" cy="12" r="4"></circle>
             <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
@@ -50,83 +51,144 @@
   <main id="top">
     <section class="hero">
       <div class="container">
-        <div class="hero-top reveal">
-          <div class="availability">
-            <span class="pulse-dot"></span>
-            <span>Открыт к заказам</span>
+        <div class="hero-meta-row reveal">
+          <div class="status-pill">
+            <span class="status-led"></span>
+            <span>Открыт к заказам · Цена договорная</span>
           </div>
-          <span class="mono-meta">RU / EN · REMOTE</span>
+          <span class="coords-tag">DEV // PYTHON · C++ · C# · RUST · LUA</span>
         </div>
 
-        <h1 class="hero-title reveal">
-          Fishi — разработка сайтов, ботов и <span class="accent-underline">Telegram Mini Apps</span>.
+        <h1 class="hero-title">
+          <span class="line-wrap"><span class="line-inner">Fishi. Разработка</span></span>
+          <span class="line-wrap"><span class="line-inner">сайтов, <span class="hl-text">ботов</span> и</span></span>
+          <span class="line-wrap"><span class="line-inner">Telegram Mini Apps.</span></span>
         </h1>
 
-        <div class="hero-bottom reveal">
-          <p class="hero-lead">
-            Проектирую и собираю быстрые веб-сайты, Telegram и Discord ботов, мини-приложения внутри Telegram и прикладной софт на Python, C++, C#, Rust и Lua.
+        <div class="hero-lower reveal">
+          <p class="hero-desc">
+            Создаю быстрые веб-сайты, Telegram и Discord ботов, мини-приложения внутри Telegram и прикладной софт под ключ. Подбираю стек под конкретную задачу и доводжу проект до релиза.
           </p>
 
-          <div class="hero-cta">
-            <a href="#contact" class="btn btn-primary">
+          <div class="hero-actions">
+            <a href="#contact" class="btn btn-primary magnetic">
               <span>Связаться</span>
-              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2">
                 <path d="M7 17L17 7M7 7h10v10"></path>
               </svg>
             </a>
-            <a href="#work" class="btn btn-ghost">Примеры работ</a>
+            <a href="#work" class="btn btn-secondary magnetic">
+              <span>Смотреть проекты</span>
+            </a>
           </div>
         </div>
 
-        <div class="hero-strip reveal">
-          <div class="strip-item">
-            <span class="strip-label">Направления</span>
-            <span class="strip-val">Web, TG Bots, Mini Apps, Discord</span>
+        <div class="hero-metrics spotlight-group reveal">
+          <div class="metric-card spotlight-card">
+            <span class="metric-kicker">Специализация</span>
+            <strong class="metric-val">Сайты, TG Mini Apps, Боты</strong>
           </div>
-          <div class="strip-item">
-            <span class="strip-label">Языки</span>
-            <span class="strip-val">Python, C++, C#, Rust, Lua</span>
+          <div class="metric-card spotlight-card">
+            <span class="metric-kicker">Основной стек</span>
+            <strong class="metric-val">Python, C++, C#, Rust, Lua</strong>
           </div>
-          <div class="strip-item">
-            <span class="strip-label">Формат работы</span>
-            <span class="strip-val">Под ключ · Цена договорная</span>
+          <div class="metric-card spotlight-card">
+            <span class="metric-kicker">Оценка проекта</span>
+            <strong class="metric-val">Договорная, зависит от объёма</strong>
           </div>
-          <div class="strip-item">
-            <span class="strip-label">Прямой контакт</span>
-            <a href="https://t.me/LokoToco" target="_blank" rel="noopener noreferrer" class="strip-link">@LokoToco ↗</a>
-          </div>
+          <a href="https://t.me/LokoToco" target="_blank" rel="noopener noreferrer" class="metric-card spotlight-card metric-link">
+            <span class="metric-kicker">Быстрая связь</span>
+            <strong class="metric-val">Telegram @LokoToco ↗</strong>
+          </a>
+        </div>
+      </div>
+
+      <div class="ticker" aria-hidden="true">
+        <div class="ticker-track">
+          <span>WEB DEVELOPMENT</span>
+          <i>✦</i>
+          <span>TELEGRAM BOTS</span>
+          <i>✦</i>
+          <span>TELEGRAM MINI APPS</span>
+          <i>✦</i>
+          <span>DISCORD BOTS</span>
+          <i>✦</i>
+          <span>PYTHON</span>
+          <i>✦</i>
+          <span>C++</span>
+          <i>✦</i>
+          <span>C#</span>
+          <i>✦</i>
+          <span>RUST</span>
+          <i>✦</i>
+          <span>LUA</span>
+          <i>✦</i>
+          <span>PORTFOLIO SITES</span>
+          <i>✦</i>
+          <span>WEB DEVELOPMENT</span>
+          <i>✦</i>
+          <span>TELEGRAM BOTS</span>
+          <i>✦</i>
+          <span>TELEGRAM MINI APPS</span>
+          <i>✦</i>
+          <span>DISCORD BOTS</span>
+          <i>✦</i>
+          <span>PYTHON</span>
+          <i>✦</i>
+          <span>C++</span>
+          <i>✦</i>
+          <span>C#</span>
+          <i>✦</i>
+          <span>RUST</span>
+          <i>✦</i>
+          <span>LUA</span>
+          <i>✦</i>
+          <span>PORTFOLIO SITES</span>
+          <i>✦</i>
         </div>
       </div>
     </section>
 
     <section class="section" id="about">
       <div class="container">
-        <div class="section-head reveal">
-          <span class="section-index">01</span>
-          <h2>О себе</h2>
+        <div class="section-header reveal">
+          <span class="section-num">01 / О СЕБЕ</span>
+          <h2>Инженерный подход к разработке</h2>
         </div>
 
-        <div class="bento-about">
-          <div class="panel panel-lg reveal">
-            <p class="about-main">
-              Меня зовут <strong>Fishi</strong>. Занимаюсь разработкой цифровых продуктов полного цикла — от лёгких адаптивных сайтов и портфолио до нагруженных Telegram-ботов, Mini Apps и серверных инструментов для Discord.
+        <div class="about-bento spotlight-group">
+          <article class="bento-card bento-main spotlight-card reveal">
+            <div class="bento-badge">Fishi · Full-Cycle Dev</div>
+            <h3>Проектирую и собираю цифровые продукты с нуля</h3>
+            <p>
+              Меня зовут <strong>Fishi</strong>. Я разрабатываю современные адаптивные сайты, Telegram-ботов, Telegram Mini Apps, Discord-ботов и программные модули на <strong>Python, C++, C#, Rust и Lua</strong>.
             </p>
-            <p class="about-sub">
-              Не привязываюсь к одному инструменту: для ботов и бэкенда использую Python, для производительности и системных задач — C++ и Rust, для прикладной логики и скриптинга — C# и Lua. Беру задачи в работу с понятной оценкой сроков; стоимость обсуждается индивидуально под объём проекта.
+            <p>
+              Работаю напрямую с заказчиком: помогаю структурировать идею в понятное техническое задание, выбираю оптимальную архитектуру и создаю аккуратный интерфейс, который одинаково плавно работает на смартфоне и десктопе. Открыт к сотрудничеству, стоимость рассчитывается индивидуально под объём задачи.
             </p>
-          </div>
+          </article>
 
-          <div class="bento-side">
-            <div class="panel panel-sm reveal">
-              <span class="panel-kicker">Подход</span>
-              <h3>Без лишней воды</h3>
-              <p>Чистый, поддерживаемый код и продуманная структура интерфейса без шаблонных перегрузов.</p>
-            </div>
-            <div class="panel panel-sm reveal">
-              <span class="panel-kicker">Адаптивность</span>
-              <h3>Mobile-first</h3>
-              <p>Каждый сайт и Mini App корректно работает как на десктопе, так и внутри мобильного клиента Telegram.</p>
-            </div>
+          <div class="bento-col">
+            <article class="bento-card spotlight-card reveal">
+              <div class="bento-icon">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"></path>
+                </svg>
+              </div>
+              <h4>Гибкий выбор технологий</h4>
+              <p>От быстрого прототипирования на Python и Web до высоконагруженных модулей на C++ и Rust.</p>
+            </article>
+
+            <article class="bento-card spotlight-card reveal">
+              <div class="bento-icon">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <rect x="5" y="2" width="14" height="20" rx="2"></rect>
+                  <path d="M12 18h.01"></path>
+                </svg>
+              </div>
+              <h4>Адаптация под Telegram и Web</h4>
+              <p>Интерфейсы проектируются по принципу mobile-first и идеально встраиваются в Telegram Mini Apps.</p>
+            </article>
           </div>
         </div>
       </div>
@@ -134,64 +196,64 @@
 
     <section class="section" id="stack">
       <div class="container">
-        <div class="section-head reveal">
-          <span class="section-index">02</span>
-          <h2>Технологии и языки</h2>
+        <div class="section-header reveal">
+          <span class="section-num">02 / НАВЫКИ</span>
+          <h2>Языки программирования</h2>
         </div>
 
-        <div class="stack-grid">
-          <article class="stack-card reveal">
-            <div class="stack-card-head">
-              <span class="lang-badge">PY</span>
-              <span class="stack-role">Backend & Bots</span>
+        <div class="skills-grid spotlight-group">
+          <article class="skill-tile spotlight-card reveal">
+            <div class="skill-head">
+              <span class="skill-code">01 · PY</span>
+              <span class="skill-tag">Async & Bots</span>
             </div>
             <h3>Python</h3>
-            <p>Telegram-боты, Discord-боты, асинхронный бэкенд, парсинг и интеграции с внешними API.</p>
+            <p>Telegram-боты, Discord-боты, бэкенд для Mini Apps, автоматизация и интеграции с API.</p>
           </article>
 
-          <article class="stack-card reveal">
-            <div class="stack-card-head">
-              <span class="lang-badge">C++</span>
-              <span class="stack-role">Performance</span>
+          <article class="skill-tile spotlight-card reveal">
+            <div class="skill-head">
+              <span class="skill-code">02 · CPP</span>
+              <span class="skill-tag">High Speed</span>
             </div>
             <h3>C++</h3>
-            <p>Алгоритмические задачи, высокопроизводительные модули и работа с памятью.</p>
+            <p>Вычислительные алгоритмы, производительные ядра и работа на низком уровне.</p>
           </article>
 
-          <article class="stack-card reveal">
-            <div class="stack-card-head">
-              <span class="lang-badge">C#</span>
-              <span class="stack-role">Applications</span>
+          <article class="skill-tile spotlight-card reveal">
+            <div class="skill-head">
+              <span class="skill-code">03 · CS</span>
+              <span class="skill-tag">.NET & Logic</span>
             </div>
             <h3>C#</h3>
-            <p>Десктопные и серверные приложения, сервисная архитектура и игровая логика.</p>
+            <p>Прикладные сервисы, десктопные утилиты, архитектура приложений и игровая логика.</p>
           </article>
 
-          <article class="stack-card reveal">
-            <div class="stack-card-head">
-              <span class="lang-badge">RS</span>
-              <span class="stack-role">Systems & CLI</span>
+          <article class="skill-tile spotlight-card reveal">
+            <div class="skill-head">
+              <span class="skill-code">04 · RS</span>
+              <span class="skill-tag">Memory Safe</span>
             </div>
             <h3>Rust</h3>
-            <p>Надёжные утилиты, быстрые микросервисы и безопасная многопоточная обработка.</p>
+            <p>Надёжные CLI-инструменты, быстрые сетевые сервисы и безопасная многопоточность.</p>
           </article>
 
-          <article class="stack-card reveal">
-            <div class="stack-card-head">
-              <span class="lang-badge">LUA</span>
-              <span class="stack-role">Scripting</span>
+          <article class="skill-tile spotlight-card reveal">
+            <div class="skill-head">
+              <span class="skill-code">05 · LUA</span>
+              <span class="skill-tag">Embedded</span>
             </div>
             <h3>Lua</h3>
-            <p>Встраиваемые скрипты, игровые моды, расширения и автоматизация сценариев.</p>
+            <p>Встраиваемые скриптовые движки, игровые модификации и кастомные плагины.</p>
           </article>
 
-          <article class="stack-card reveal">
-            <div class="stack-card-head">
-              <span class="lang-badge">WEB</span>
-              <span class="stack-role">Frontend & TMA</span>
+          <article class="skill-tile spotlight-card reveal">
+            <div class="skill-head">
+              <span class="skill-code">06 · UI</span>
+              <span class="skill-tag">Frontend</span>
             </div>
             <h3>HTML / CSS / JS</h3>
-            <p>Адаптивные лендинги, сайты-портфолио и интерфейсы для Telegram Mini Apps.</p>
+            <p>Адаптивные сайты, лендинги, портфолио и клиентская часть Telegram Mini Apps.</p>
           </article>
         </div>
       </div>
@@ -199,71 +261,61 @@
 
     <section class="section" id="services">
       <div class="container">
-        <div class="section-head reveal">
-          <span class="section-index">03</span>
-          <h2>Услуги</h2>
-          <p class="section-note">Стоимость договорная — зависит от объёма, сроков и сложности ТЗ.</p>
+        <div class="section-header reveal">
+          <span class="section-num">03 / УСЛУГИ</span>
+          <h2>Направления работы</h2>
+          <p class="header-sub">Цена договорная и зависит от объёма, функционала и сроков.</p>
         </div>
 
-        <div class="services-list">
-          <article class="service-row reveal">
-            <span class="service-num">01</span>
-            <div class="service-main">
-              <h3>Разработка сайтов</h3>
-              <p>Лендинги, промо-страницы и веб-интерфейсы с быстрой загрузкой и адаптивной вёрсткой.</p>
+        <div class="services-grid spotlight-group">
+          <article class="service-card spotlight-card reveal">
+            <div class="service-top">
+              <span class="service-idx">01</span>
+              <span class="price-pill">Цена договорная</span>
             </div>
-            <div class="service-meta">
-              <span class="service-price">Договорная</span>
-              <a href="#contact" class="service-cta">Обсудить →</a>
-            </div>
+            <h3>Разработка сайтов</h3>
+            <p>Современные лендинги, промо-страницы и веб-сервисы с быстрой загрузкой, анимациями и адаптацией под все экраны.</p>
+            <a href="#contact" class="service-link">Заказать разработку →</a>
           </article>
 
-          <article class="service-row reveal">
-            <span class="service-num">02</span>
-            <div class="service-main">
-              <h3>Telegram-боты</h3>
-              <p>Боты под любые задачи: автоматизация, приём заявок, работа с БД, платежи и админ-панели.</p>
+          <article class="service-card spotlight-card reveal">
+            <div class="service-top">
+              <span class="service-idx">02</span>
+              <span class="price-pill">Цена договорная</span>
             </div>
-            <div class="service-meta">
-              <span class="service-price">Договорная</span>
-              <a href="#contact" class="service-cta">Обсудить →</a>
-            </div>
+            <h3>Telegram-боты</h3>
+            <p>Боты любой сложности: приём заказов, базы данных, платежи, рассылки, админ-панели и интеграция сторонних API.</p>
+            <a href="#contact" class="service-link">Заказать бота →</a>
           </article>
 
-          <article class="service-row reveal">
-            <span class="service-num">03</span>
-            <div class="service-main">
-              <h3>Telegram Mini Apps</h3>
-              <p>Веб-приложения внутри Telegram с нативным UX, авторизацией и интерактивной механикой.</p>
+          <article class="service-card spotlight-card reveal">
+            <div class="service-top">
+              <span class="service-idx">03</span>
+              <span class="price-pill">Цена договорная</span>
             </div>
-            <div class="service-meta">
-              <span class="service-price">Договорная</span>
-              <a href="#contact" class="service-cta">Обсудить →</a>
-            </div>
+            <h3>Telegram Mini Apps</h3>
+            <p>Интерактивные веб-приложения внутри Telegram с нативным интерфейсом, авторизацией и плавной логикой.</p>
+            <a href="#contact" class="service-link">Обсудить Mini App →</a>
           </article>
 
-          <article class="service-row reveal">
-            <span class="service-num">04</span>
-            <div class="service-main">
-              <h3>Discord-боты</h3>
-              <p>Индивидуальные боты для серверов: модерация, тикет-системы, экономика, логи и кастомные команды.</p>
+          <article class="service-card spotlight-card reveal">
+            <div class="service-top">
+              <span class="service-idx">04</span>
+              <span class="price-pill">Цена договорная</span>
             </div>
-            <div class="service-meta">
-              <span class="service-price">Договорная</span>
-              <a href="#contact" class="service-cta">Обсудить →</a>
-            </div>
+            <h3>Discord-боты</h3>
+            <p>Кастомные боты для серверов и комьюнити: модерация, тикеты, экономика, логирование и уникальные команды.</p>
+            <a href="#contact" class="service-link">Заказать Discord-бота →</a>
           </article>
 
-          <article class="service-row reveal">
-            <span class="service-num">05</span>
-            <div class="service-main">
-              <h3>Сайты-портфолио</h3>
-              <p>Персональные сайты-визитки и портфолио (как этот) с чистым дизайном и удобным кодом.</p>
+          <article class="service-card spotlight-card service-wide reveal">
+            <div class="service-top">
+              <span class="service-idx">05</span>
+              <span class="price-pill">Цена договорная</span>
             </div>
-            <div class="service-meta">
-              <span class="service-price">Договорная</span>
-              <a href="#contact" class="service-cta">Обсудить →</a>
-            </div>
+            <h3>Сайты-портфолио (как этот)</h3>
+            <p>Уникальные персональные сайты и портфолио для разработчиков, дизайнеров и специалистов с продуманным визуалом и чистым кодом.</p>
+            <a href="#contact" class="service-link">Хочу такое портфолио →</a>
           </article>
         </div>
       </div>
@@ -271,90 +323,88 @@
 
     <section class="section" id="work">
       <div class="container">
-        <div class="section-head reveal">
-          <span class="section-index">04</span>
-          <h2>Портфолио и проекты</h2>
+        <div class="section-header reveal">
+          <span class="section-num">04 / ПОРТФОЛИО</span>
+          <h2>Примеры работ</h2>
+          <p class="header-sub">Попробуйте интерактивные превью прямо в карточках проектов.</p>
         </div>
 
-        <div class="projects-grid">
-          <article class="project-card reveal">
-            <div class="mockup mockup-web">
-              <div class="mockup-bar">
-                <span></span><span></span>
-                <div class="mockup-url">fishi.dev</div>
+        <div class="projects-grid spotlight-group">
+          <article class="project-card spotlight-card tilt-card reveal">
+            <div class="interactive-stage stage-site">
+              <div class="stage-bar">
+                <div class="stage-dots"><i></i><i></i><i></i></div>
+                <span>fishi.portfolio</span>
               </div>
-              <div class="mockup-canvas">
-                <div class="m-line w-40"></div>
-                <div class="m-line w-75 big"></div>
-                <div class="m-blocks">
-                  <div class="m-box"></div>
-                  <div class="m-box"></div>
-                </div>
+              <div class="stage-body site-demo">
+                <div class="demo-hero-line">Fishi // Dev</div>
+                <div class="demo-sub-line">Interactive UI · Dark &amp; Light</div>
+                <button type="button" class="demo-mini-btn" id="demoThemeBtn">Переключить тему сайта</button>
               </div>
             </div>
-            <div class="project-info">
-              <div class="project-top">
-                <span class="project-tag">Web · Portfolio</span>
-                <span class="project-status status-active">Live</span>
+            <div class="project-content">
+              <div class="project-meta">
+                <span>Web · Portfolio</span>
+                <span class="badge-live">Активен</span>
               </div>
-              <h3>Персональный сайт-портфолио</h3>
-              <p>Этот одностраничный сайт: архитектурная сетка, тёмная и светлая темы, плавные переходы и полная адаптивность без тяжелых библиотек.</p>
-              <a href="#top" class="project-action">Вы на этом сайте ↑</a>
+              <h3>Этот сайт-портфолио</h3>
+              <p>Одностраничный сайт с интерактивным фоновым полем, подсветкой карточек, переключением тем и полной мобильной адаптацией.</p>
+              <a href="#top" class="project-cta">Вернуться в начало ↑</a>
             </div>
           </article>
 
-          <article class="project-card reveal">
-            <div class="mockup mockup-tg">
-              <div class="mockup-bar">
-                <div class="mockup-url">@Buradra_bot</div>
+          <article class="project-card spotlight-card tilt-card reveal">
+            <div class="interactive-stage stage-bot">
+              <div class="stage-bar">
+                <div class="stage-dots"><i></i><i></i><i></i></div>
+                <span>@Buradra_bot</span>
               </div>
-              <div class="mockup-chat">
-                <div class="chat-msg msg-in">/start</div>
-                <div class="chat-msg msg-out">Система готова. Выберите действие:</div>
-                <div class="chat-btns">
-                  <span>Панель</span>
-                  <span>Профиль</span>
+              <div class="stage-body bot-demo">
+                <div class="bot-feed" id="botFeed">
+                  <div class="b-msg b-bot">Привет! Я @Buradra_bot. Нажми команду ниже:</div>
+                </div>
+                <div class="bot-controls">
+                  <button type="button" class="bot-cmd" data-cmd="/start">/start</button>
+                  <button type="button" class="bot-cmd" data-cmd="/help">/help</button>
+                  <button type="button" class="bot-cmd" data-cmd="/status">/status</button>
                 </div>
               </div>
             </div>
-            <div class="project-info">
-              <div class="project-top">
-                <span class="project-tag">Python · Telegram Bot</span>
-                <span class="project-status status-active">Active</span>
+            <div class="project-content">
+              <div class="project-meta">
+                <span>Python · Telegram Bot</span>
+                <span class="badge-live">Работает</span>
               </div>
               <h3>Telegram-бот @Buradra_bot</h3>
-              <p>Функциональный бот в Telegram с быстрым откликом, удобным меню и автоматизацией пользовательских сценариев.</p>
-              <a href="https://t.me/Buradra_bot" target="_blank" rel="noopener noreferrer" class="project-action">Открыть @Buradra_bot ↗</a>
+              <p>Действующий бот в Telegram с быстрой обработкой команд, продуманными сценариями и стабильной работой.</p>
+              <a href="https://t.me/Buradra_bot" target="_blank" rel="noopener noreferrer" class="project-cta">Открыть @Buradra_bot ↗</a>
             </div>
           </article>
 
-          <article class="project-card reveal">
-            <div class="mockup mockup-tma">
-              <div class="mockup-bar">
-                <div class="mockup-url">OlumpTMA</div>
+          <article class="project-card spotlight-card tilt-card reveal">
+            <div class="interactive-stage stage-tma">
+              <div class="stage-bar">
+                <div class="stage-dots"><i></i><i></i><i></i></div>
+                <span>OlumpTMA · Mini App</span>
               </div>
-              <div class="mockup-app">
-                <div class="app-header">
-                  <span>Олимпиады · Тренажёр</span>
-                  <span class="app-pill">TMA</span>
+              <div class="stage-body tma-demo">
+                <div class="tma-q">Задача #14: Найдите остаток 2¹⁰ по mod 7</div>
+                <div class="tma-opts" id="tmaOpts">
+                  <button type="button" class="tma-opt" data-correct="false">1</button>
+                  <button type="button" class="tma-opt" data-correct="true">2</button>
+                  <button type="button" class="tma-opt" data-correct="false">4</button>
                 </div>
-                <div class="app-progress">
-                  <div class="app-bar"></div>
-                </div>
-                <div class="app-rows">
-                  <div></div>
-                  <div></div>
-                </div>
+                <div class="tma-status" id="tmaStatus">Выберите ответ для проверки</div>
               </div>
             </div>
-            <div class="project-info">
-              <div class="project-top">
-                <span class="project-tag">Telegram Mini App · EdTech</span>
-                <span class="project-status status-wip">В разработке</span>
+            <div class="project-content">
+              <div class="project-meta">
+                <span>Telegram Mini App · EdTech</span>
+                <span class="badge-dev">В разработке</span>
               </div>
               <h3>OlumpTMA</h3>
-              <p>Мини-приложение в Telegram для подготовки к олимпиадам: разбор задач, тренировочные подборки и трекинг прогресса.</p>
-              <a href="#contact" class="project-action">Уточнить детали →</a>
+              <p>Проект по подготовке к олимпиадам в формате Telegram Mini App: база задач, разборы решений и отслеживание личного прогресса.</p>
+              <a href="#contact" class="project-cta">Спросить о проекте →</a>
             </div>
           </article>
         </div>
@@ -363,38 +413,38 @@
 
     <section class="section" id="contact">
       <div class="container">
-        <div class="contact-panel reveal">
-          <div class="contact-copy">
-            <span class="section-index">05</span>
-            <h2>Обсудить задачу</h2>
-            <p>Напишите в Telegram или добавьте в Discord. Опишите идею в свободной форме — сориентирую по срокам и стоимости.</p>
+        <div class="contact-shell spotlight-card reveal">
+          <div class="contact-left">
+            <span class="section-num">05 / КОНТАКТЫ</span>
+            <h2>Открыт к новым заказам и коллаборациям</h2>
+            <p>Напишите в Telegram или Discord. Расскажите, какой сайт, бот или приложение нужно разработать, и мы обсудим детали и стоимость.</p>
           </div>
 
-          <div class="contact-actions">
-            <a href="https://t.me/LokoToco" target="_blank" rel="noopener noreferrer" class="contact-tile">
-              <div class="tile-icon">
-                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8">
+          <div class="contact-right">
+            <a href="https://t.me/LokoToco" target="_blank" rel="noopener noreferrer" class="contact-btn">
+              <div class="c-icon">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9">
                   <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"></path>
                 </svg>
               </div>
-              <div class="tile-body">
-                <span class="tile-label">Telegram</span>
-                <span class="tile-value">@LokoToco</span>
+              <div class="c-text">
+                <span class="c-platform">Telegram</span>
+                <strong class="c-handle">@LokoToco</strong>
               </div>
-              <span class="tile-arrow">↗</span>
+              <span class="c-badge">Написать ↗</span>
             </a>
 
-            <button type="button" class="contact-tile" id="copyDiscordBtn" data-discord="iopossa">
-              <div class="tile-icon">
-                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8">
+            <button type="button" class="contact-btn" id="copyDiscordBtn" data-discord="iopossa">
+              <div class="c-icon">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9">
                   <path d="M9 12h.01M15 12h.01M7.5 4.2c1.4-.5 2.9-.8 4.5-.8s3.1.3 4.5.8c1.8 1.9 2.9 4.4 3 7.3-.2 2.9-1.3 5.4-3.1 7.3-1.4.5-2.9.8-4.4.8s-3-.3-4.4-.8c-1.8-1.9-2.9-4.4-3.1-7.3.1-2.9 1.2-5.4 3-7.3z"></path>
                 </svg>
               </div>
-              <div class="tile-body">
-                <span class="tile-label">Discord</span>
-                <span class="tile-value">iopossa</span>
+              <div class="c-text">
+                <span class="c-platform">Discord</span>
+                <strong class="c-handle">iopossa</strong>
               </div>
-              <span class="tile-arrow" id="discordCopyLabel">Копировать</span>
+              <span class="c-badge" id="discordCopyLabel">Копировать</span>
             </button>
           </div>
         </div>
@@ -405,12 +455,12 @@
   <footer class="footer">
     <div class="container footer-inner">
       <span>© 2026 Fishi</span>
-      <span>Сайты · Telegram-боты · Mini Apps · Discord</span>
+      <span>Сайты · Telegram-боты · Telegram Mini Apps · Discord-боты</span>
     </div>
   </footer>
 
   <div class="toast" id="toast" role="status" aria-live="polite">
-    Discord <strong>iopossa</strong> скопирован
+    Никнейм Discord <strong>iopossa</strong> скопирован
   </div>
 
   <script src="script.js"></script>
