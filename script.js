@@ -1,4 +1,6 @@
-document.addEventListener('DOMContentLoaded', () => {
+import { getMonoPresetState } from './mono-presets.js';
+
+const init = () => {
   const root = document.documentElement;
   const themeToggle = document.getElementById('themeToggle');
   const demoThemeBtn = document.getElementById('demoThemeBtn');
@@ -12,10 +14,12 @@ document.addEventListener('DOMContentLoaded', () => {
     root.setAttribute('data-theme', storedTheme);
   }
 
+  let scheduleFieldDraw = () => {};
   const toggleTheme = () => {
     const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
     root.setAttribute('data-theme', next);
     localStorage.setItem('fishi-theme', next);
+    scheduleFieldDraw();
   };
 
   if (themeToggle) {
@@ -157,6 +161,86 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
+  const monoEqBars = document.getElementById('monoEqBars');
+  const monoReadout = document.getElementById('monoDspReadout');
+  const monoPlayBtn = document.getElementById('monoPlayBtn');
+  const monoPlayIcon = document.getElementById('monoPlayIcon');
+  const monoFxBtns = document.querySelectorAll('.mono-fx-btn');
+  let activeMonoPreset = 'flat';
+  let isMonoPlaying = true;
+
+  const renderMonoPreview = () => {
+    const state = getMonoPresetState(activeMonoPreset, isMonoPlaying);
+    if (monoReadout) {
+      monoReadout.textContent = state.statusText;
+    }
+    if (monoPlayIcon) {
+      monoPlayIcon.textContent = state.isPlaying ? '⏸' : '▶';
+    }
+    if (monoPlayBtn) {
+      monoPlayBtn.setAttribute('aria-pressed', String(state.isPlaying));
+    }
+    if (monoEqBars) {
+      monoEqBars.classList.toggle('playing', state.isPlaying);
+      const bars = monoEqBars.querySelectorAll('span');
+      bars.forEach((bar, index) => {
+        const height = state.bars[index % state.bars.length];
+        bar.style.height = `${height}%`;
+      });
+    }
+  };
+
+  if (monoFxBtns.length > 0) {
+    monoFxBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        monoFxBtns.forEach((el) => el.classList.remove('active'));
+        btn.classList.add('active');
+        activeMonoPreset = btn.getAttribute('data-mono-preset') || 'flat';
+        renderMonoPreview();
+      });
+    });
+    renderMonoPreview();
+  }
+
+  if (monoPlayBtn) {
+    monoPlayBtn.addEventListener('click', () => {
+      isMonoPlaying = !isMonoPlaying;
+      renderMonoPreview();
+    });
+  }
+
+  const monoModal = document.getElementById('monoModal');
+  const openMonoModalBtn = document.getElementById('openMonoModalBtn');
+  const openMonoShotBtn = document.getElementById('openMonoShotBtn');
+  const closeMonoModalBtn = document.getElementById('closeMonoModalBtn');
+
+  const openMonoModal = () => {
+    if (monoModal && typeof monoModal.showModal === 'function') {
+      monoModal.showModal();
+      const body = monoModal.querySelector('.mono-modal-body');
+      if (body) {
+        body.scrollTop = 0;
+      }
+    }
+  };
+
+  if (openMonoModalBtn) {
+    openMonoModalBtn.addEventListener('click', openMonoModal);
+  }
+  if (openMonoShotBtn) {
+    openMonoShotBtn.addEventListener('click', openMonoModal);
+  }
+  if (closeMonoModalBtn && monoModal) {
+    closeMonoModalBtn.addEventListener('click', () => monoModal.close());
+  }
+  if (monoModal) {
+    monoModal.addEventListener('click', (e) => {
+      if (e.target === monoModal) {
+        monoModal.close();
+      }
+    });
+  }
+
   const copyBtn = document.getElementById('copyDiscordBtn');
   const copyLabel = document.getElementById('discordCopyLabel');
   const toast = document.getElementById('toast');
@@ -207,16 +291,10 @@ document.addEventListener('DOMContentLoaded', () => {
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     };
 
-    window.addEventListener('resize', resize, { passive: true });
-    window.addEventListener('pointermove', (e) => {
-      pointer.x = e.clientX;
-      pointer.y = e.clientY;
-    }, { passive: true });
-
-    resize();
-
+    let rafId = 0;
     const spacing = 44;
     const draw = () => {
+      rafId = 0;
       ctx.clearRect(0, 0, width, height);
       const isLight = root.getAttribute('data-theme') === 'light';
       ctx.fillStyle = isLight ? 'rgba(17, 17, 20, 0.14)' : 'rgba(255, 255, 255, 0.11)';
@@ -242,8 +320,31 @@ document.addEventListener('DOMContentLoaded', () => {
           ctx.fill();
         }
       }
-      requestAnimationFrame(draw);
     };
-    requestAnimationFrame(draw);
+
+    scheduleFieldDraw = () => {
+      if (!rafId) {
+        rafId = requestAnimationFrame(draw);
+      }
+    };
+
+    window.addEventListener('resize', () => {
+      resize();
+      scheduleFieldDraw();
+    }, { passive: true });
+    window.addEventListener('pointermove', (e) => {
+      pointer.x = e.clientX;
+      pointer.y = e.clientY;
+      scheduleFieldDraw();
+    }, { passive: true });
+
+    resize();
+    scheduleFieldDraw();
   }
-});
+};
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', init);
+} else {
+  init();
+}

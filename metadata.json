@@ -1,0 +1,6 @@
+{
+  "name": "Fishi | Разработка сайтов, ботов и Telegram Mini Apps",
+  "description": "Fishi. Разработка сайтов, Telegram-ботов, Telegram Mini Apps и Discord-ботов. Python, C++, C#, Rust, Lua.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
